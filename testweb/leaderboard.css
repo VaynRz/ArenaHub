@@ -1,0 +1,138 @@
+/* ArenaHub — Halaman Leaderboard (leaderboard.php) */
+
+/* ---------- Header halaman ---------- */
+.leaderboard-header { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+.leaderboard-header__eyebrow {
+    display: inline-flex; align-items: center; gap: 0.375rem;
+    margin-bottom: 0.5rem; padding: 0.25rem 0.75rem;
+    border: 1px solid rgb(245 158 11 / 0.25); border-radius: 9999px;
+    background-color: rgb(245 158 11 / 0.1); color: #fcd34d;
+    font-size: 11px; text-transform: uppercase;
+}
+.leaderboard-header__title { margin: 0; color: #fff; font-size: 1.5rem; line-height: 2rem; font-weight: 800; }
+
+/* Legenda tier */
+.leaderboard-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 11px; }
+.leaderboard-legend__item { padding: 0.25rem 0.625rem; border: 1px solid; border-radius: 0.5rem; }
+.leaderboard-legend__item--bronze { background-color: rgb(194 65 12 / 0.2); border-color: rgb(234 88 12 / 0.3); color: #fdba74; }
+.leaderboard-legend__item--silver { background-color: rgb(148 163 184 / 0.2); border-color: rgb(148 163 184 / 0.3); color: #e2e8f0; }
+.leaderboard-legend__item--gold { background-color: rgb(245 158 11 / 0.2); border-color: rgb(245 158 11 / 0.3); color: #fcd34d; }
+.leaderboard-legend__item--mythic { background-color: rgb(168 85 247 / 0.2); border-color: rgb(168 85 247 / 0.3); color: #d8b4fe; }
+
+/* ---------- Podium ---------- */
+.leaderboard-podium { display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; gap: 1.25rem; margin-bottom: 2rem; }
+
+.leaderboard-podium__card {
+    padding: 1.5rem;
+    border: 1px solid;
+    border-radius: 1.5rem;
+    background-color: rgb(15 23 42 / 0.9);
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    text-align: center;
+}
+.leaderboard-podium__card--silver { border-color: rgb(148 163 184 / 0.4); }
+.leaderboard-podium__card--gold { border-color: rgb(251 191 36 / 0.6); }
+.leaderboard-podium__card--bronze { border-color: rgb(249 115 22 / 0.4); }
+.leaderboard-podium__card--champion { background-image: linear-gradient(to bottom, rgb(69 26 3 / 0.25), #0f172a); }
+
+.leaderboard-podium__rank {
+    display: inline-flex; align-items: center; gap: 0.375rem;
+    margin-bottom: 0.75rem; padding: 0.125rem 0.75rem;
+    border: 1px solid #1e293b; border-radius: 9999px;
+    background-color: #020617;
+    font-size: 11px; font-weight: 700;
+}
+.leaderboard-podium__rank--silver { color: #cbd5e1; }
+.leaderboard-podium__rank--gold { color: #fbbf24; }
+.leaderboard-podium__rank--bronze { color: #fb923c; }
+
+.leaderboard-podium__avatar {
+    display: flex; align-items: center; justify-content: center;
+    width: 3.5rem; height: 3.5rem;
+    margin: 0 auto 0.75rem;
+    border: 1px solid rgb(59 130 246 / 0.4); border-radius: 1rem;
+    background-color: rgb(37 99 235 / 0.2); color: #fff;
+    font-size: 1.25rem; line-height: 1.75rem; font-weight: 800;
+}
+.leaderboard-podium__name { margin: 0; color: #fff; font-size: 1rem; line-height: 1.5rem; font-weight: 800; }
+.leaderboard-podium__name-link { color: inherit; text-decoration: none; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+.leaderboard-podium__name-link:hover { color: #60a5fa; }
+.leaderboard-podium__role { margin: 0.125rem 0 0; color: #60a5fa; font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+
+.leaderboard-podium__mmr-box { margin: 1rem 0; padding: 0.75rem 1rem; border: 1px solid #1e293b; border-radius: 1rem; background-color: #020617; }
+.leaderboard-podium__mmr { display: block; color: #fff; font-size: 1.5rem; line-height: 2rem; font-weight: 800; }
+.leaderboard-podium__tier { display: inline-flex; align-items: center; gap: 0.375rem; margin-top: 0.125rem; font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+.leaderboard-podium__stats { display: flex; align-items: center; justify-content: center; gap: 1rem; color: #94a3b8; font-size: 0.75rem; line-height: 1rem; }
+.leaderboard-podium__win-rate { color: #34d399; font-weight: 700; }
+
+/* ---------- Tabel ---------- */
+.leaderboard-table-card {
+    overflow: hidden;
+    border: 1px solid #1e293b; border-radius: 1.5rem;
+    background-color: rgb(15 23 42 / 0.9);
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+.leaderboard-table-card__scroll { overflow-x: auto; }
+.leaderboard-table { width: 100%; border-collapse: collapse; text-align: left; }
+
+.leaderboard-table__head-row { border-bottom: 1px solid #1e293b; background-color: rgb(2 6 23 / 0.6); color: #94a3b8; font-size: 11px; text-transform: uppercase; }
+.leaderboard-table__th { padding: 0.875rem 1.25rem; text-align: left; }
+.leaderboard-table__th--center { text-align: center; }
+.leaderboard-table__th--right { text-align: right; }
+
+.leaderboard-table__body { font-size: 0.875rem; line-height: 1.25rem; }
+.leaderboard-table__body > * + * { border-top: 1px solid rgb(30 41 59 / 0.8); }
+.leaderboard-table__row { transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+.leaderboard-table__row:not(.leaderboard-table__row--me):hover { background-color: rgb(30 41 59 / 0.4); }
+.leaderboard-table__row--me { background-color: rgb(37 99 235 / 0.1); }
+
+.leaderboard-table__cell { padding: 1rem 1.25rem; }
+.leaderboard-table__cell--rank { font-weight: 700; }
+.leaderboard-table__cell--role { color: #cbd5e1; font-size: 0.75rem; line-height: 1rem; }
+.leaderboard-table__cell--match { color: #cbd5e1; font-size: 0.75rem; line-height: 1rem; text-align: center; }
+.leaderboard-table__cell--win-rate,
+.leaderboard-table__cell--mvp { font-size: 0.75rem; line-height: 1rem; text-align: center; }
+.leaderboard-table__cell--mmr { color: #fff; font-weight: 800; text-align: right; }
+
+/* Isi sel */
+.leaderboard-rank-badge { padding: 0.25rem 0.625rem; border-radius: 0.5rem; background-color: #1e293b; color: #fff; }
+.leaderboard-rank-number { padding-left: 0.5rem; color: #94a3b8; }
+
+.leaderboard-player { display: flex; align-items: center; gap: 0.75rem; }
+.leaderboard-player__avatar {
+    display: flex; align-items: center; justify-content: center;
+    width: 2rem; height: 2rem;
+    border: 1px solid #334155; border-radius: 0.5rem;
+    background-color: #1e293b; color: #60a5fa;
+    font-size: 0.75rem; line-height: 1rem; font-weight: 700;
+}
+.leaderboard-player__name { color: #fff; font-weight: 700; text-decoration: none; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+.leaderboard-player__name:hover { color: #60a5fa; }
+.leaderboard-player__you { margin-left: 0.375rem; padding: 0.125rem 0.375rem; border-radius: 0.25rem; background-color: rgb(59 130 246 / 0.2); color: #93c5fd; font-size: 10px; }
+
+.leaderboard-role-chip { padding: 0.25rem 0.625rem; border: 1px solid #1e293b; border-radius: 0.5rem; background-color: #020617; font-weight: 600; }
+
+/* Warna tier (bg/text/border) datang dari getTierBadge() */
+.leaderboard-tier-badge {
+    display: inline-flex; align-items: center; gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border-width: 1px; border-style: solid; border-radius: 0.5rem;
+    font-size: 0.75rem; line-height: 1rem; font-weight: 600;
+}
+
+.leaderboard-win-rate { color: #34d399; font-weight: 700; }
+.leaderboard-win-count { margin-left: 0.25rem; color: #64748b; }
+.leaderboard-mvp { color: #fcd34d; font-weight: 700; }
+.leaderboard-mvp__icon { margin-right: 0.25rem; }
+.leaderboard-mvp-empty { color: #475569; }
+
+/* ---------- Responsif ---------- */
+@media (min-width: 640px) {
+    .leaderboard-header__title { font-size: 1.875rem; line-height: 2.25rem; }
+}
+
+@media (min-width: 768px) {
+    .leaderboard-header { flex-direction: row; align-items: flex-end; }
+    .leaderboard-podium { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .leaderboard-podium__card--champion { transform: translateY(-0.5rem); }
+}

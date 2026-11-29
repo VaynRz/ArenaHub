@@ -1,0 +1,118 @@
+/* ArenaHub — Halaman Edit Room (room_edit.php) */
+
+.room-edit-page { max-width: 48rem; margin-inline: auto; }
+
+/* ---------- Header ---------- */
+.room-edit-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.room-edit-header__title { margin: 0; color: #fff; font-size: 1.5rem; line-height: 2rem; font-weight: 800; }
+.room-edit-header__subtitle { margin: 0.125rem 0 0; color: #94a3b8; font-size: 0.75rem; line-height: 1rem; }
+.room-edit-header__back {
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.75rem;
+    background-color: #1e293b; color: #cbd5e1;
+    font-size: 0.75rem; line-height: 1rem; font-weight: 600; text-decoration: none;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.room-edit-header__back:hover { background-color: #334155; }
+.room-edit-header__back-icon { margin-right: 0.25rem; }
+
+/* ---------- Pesan error ---------- */
+.room-edit-error {
+    margin-bottom: 1.5rem; padding: 1rem;
+    border: 1px solid rgb(244 63 94 / 0.4); border-radius: 1rem;
+    background-color: rgb(244 63 94 / 0.15); color: #fda4af;
+    font-size: 0.75rem; line-height: 1rem; font-weight: 500;
+}
+
+/* ---------- Form ---------- */
+.room-edit-form {
+    padding: 1.5rem;
+    border: 1px solid #1e293b; border-radius: 1rem;
+    background-color: rgb(15 23 42 / 0.9);
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+.room-edit-form > * + * { margin-top: 1.25rem; }
+.room-edit-form__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.room-edit-form__label { display: block; margin-bottom: 0.375rem; color: #cbd5e1; font-size: 0.75rem; line-height: 1rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.room-edit-form__control {
+    width: 100%; padding: 0.625rem 1rem;
+    border: 1px solid #1e293b; border-radius: 0.75rem;
+    background-color: #020617; color: #fff;
+    font-size: 0.875rem; line-height: 1.25rem;
+}
+.room-edit-form__control:focus { outline: 2px solid transparent; outline-offset: 2px; border-color: #3b82f6; }
+
+/* ---------- Susunan slot ---------- */
+.room-edit-slots { padding-top: 1rem; border-top: 1px solid #1e293b; }
+.room-edit-slots__header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
+.room-edit-slots__title { margin: 0; color: #fff; font-size: 0.875rem; line-height: 1.25rem; font-weight: 700; }
+.room-edit-slots__hint { margin: 0; color: #94a3b8; font-size: 0.75rem; line-height: 1rem; }
+.room-edit-slots__add-button {
+    padding: 0.375rem 0.75rem;
+    border: 1px solid rgb(59 130 246 / 0.4); border-radius: 0.75rem;
+    background-color: rgb(37 99 235 / 0.2); color: #93c5fd; cursor: pointer;
+    font-size: 0.75rem; line-height: 1rem; font-weight: 700;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.room-edit-slots__add-button:hover { background-color: rgb(37 99 235 / 0.3); }
+.room-edit-slots__add-icon { margin-right: 0.25rem; }
+.room-edit-slots__list { display: flex; flex-direction: column; gap: 0.625rem; }
+
+/* Baris slot (slot lama dari PHP, slot baru dari JavaScript addNewSlot) */
+.room-edit-slot {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; gap: 0.625rem;
+    padding: 0.75rem;
+    border: 1px solid #1e293b; border-radius: 0.75rem;
+    background-color: #020617;
+}
+.room-edit-slot--new { border-color: rgb(59 130 246 / 0.3); }
+.room-edit-slot__role-cell { grid-column: span 5 / span 5; }
+.room-edit-slot__team-cell { grid-column: span 3 / span 3; }
+.room-edit-slot__action-cell {
+    display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem;
+    grid-column: span 4 / span 4;
+    padding-right: 0.25rem;
+    font-size: 0.75rem; line-height: 1rem;
+}
+.room-edit-slot__action-cell--new { display: block; padding-right: 0.5rem; font-size: inherit; line-height: inherit; text-align: right; }
+
+.room-edit-slot__input,
+.room-edit-slot__select {
+    width: 100%;
+    border: 1px solid #334155; border-radius: 0.5rem;
+    background-color: #0f172a; color: #fff;
+    font-size: 0.75rem; line-height: 1rem;
+}
+.room-edit-slot__input { padding: 0.5rem 0.75rem; }
+.room-edit-slot__select { padding: 0.5rem 0.625rem; }
+.room-edit-slot__input::placeholder { color: #64748b; }
+.room-edit-slot__input:focus,
+.room-edit-slot__select:focus { outline: 2px solid transparent; outline-offset: 2px; border-color: #3b82f6; }
+
+.room-edit-slot__player { overflow: hidden; color: #34d399; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.room-edit-slot__player-icon { margin-right: 0.25rem; }
+.room-edit-slot__delete { display: inline-flex; align-items: center; gap: 0.375rem; color: #fb7185; cursor: pointer; font-weight: 600; }
+.room-edit-slot__delete:hover { color: #fda4af; }
+.room-edit-slot__checkbox { accent-color: #f43f5e; }
+.room-edit-slot__cancel-button { padding: 0; border: 0; background: transparent; color: #fb7185; cursor: pointer; font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+.room-edit-slot__cancel-button:hover { color: #fda4af; }
+.room-edit-slot__cancel-icon { margin-right: 0.25rem; }
+
+/* ---------- Tombol aksi ---------- */
+.room-edit-actions { display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid #1e293b; }
+.room-edit-button { border: 0; border-radius: 0.75rem; cursor: pointer; font-size: 0.875rem; line-height: 1.25rem; text-decoration: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+.room-edit-button--secondary { padding: 0.625rem 1rem; background-color: #1e293b; color: #cbd5e1; font-weight: 600; }
+.room-edit-button--secondary:hover { background-color: #334155; }
+.room-edit-button--primary {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.625rem 1.5rem;
+    background-color: #2563eb; color: #fff; font-weight: 700;
+    box-shadow: 0 10px 15px -3px rgb(37 99 235 / 0.25), 0 4px 6px -4px rgb(37 99 235 / 0.25);
+}
+.room-edit-button--primary:hover { background-color: #3b82f6; }
+
+/* ---------- Responsif ---------- */
+@media (min-width: 640px) {
+    .room-edit-form { padding: 2rem; }
+    .room-edit-form__row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

@@ -1,0 +1,276 @@
+/* ArenaHub — Halaman Explore Arena (index.php) */
+
+.index-hero {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    border: 1px solid rgb(30 41 59 / 0.9);
+    border-radius: 1.5rem;
+    background-image: linear-gradient(to bottom right, #0f172a, rgb(23 37 84 / 0.5), #0f172a);
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+.index-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 1.5rem; }
+
+.index-hero__eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    margin-bottom: 0.75rem; padding: 0.25rem 0.75rem;
+    border: 1px solid rgb(59 130 246 / 0.25);
+    border-radius: 9999px;
+    background-color: rgb(59 130 246 / 0.1);
+    color: #60a5fa;
+    font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;
+}
+.index-hero__title { margin: 0; color: #fff; font-size: 1.5rem; line-height: 1.25; font-weight: 800; letter-spacing: -0.025em; }
+.index-hero__text { max-width: 36rem; margin: 0.625rem 0 0; color: #94a3b8; font-size: 0.75rem; line-height: 1.625; }
+.index-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.25rem; }
+.index-hero__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+
+/* Tombol di hero */
+.index-button {
+    display: flex; align-items: center; gap: 0.5rem;
+    border-radius: 0.75rem;
+    font-size: 0.75rem; line-height: 1rem;
+    text-decoration: none;
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.index-button--primary {
+    padding: 0.625rem 1.25rem;
+    background-color: #2563eb; color: #fff; font-weight: 700;
+    box-shadow: 0 10px 15px -3px rgb(37 99 235 / 0.25), 0 4px 6px -4px rgb(37 99 235 / 0.25);
+}
+.index-button--primary:hover { background-color: #3b82f6; }
+.index-button--secondary {
+    padding: 0.625rem 1rem;
+    border: 1px solid rgb(51 65 85 / 0.8);
+    background-color: rgb(30 41 59 / 0.8); color: #e2e8f0; font-weight: 600;
+}
+.index-button--secondary:hover { background-color: #1e293b; }
+.index-button__icon--accent { color: #60a5fa; }
+
+/* Kartu statistik */
+.index-stat { padding: 1rem; border: 1px solid rgb(30 41 59 / 0.9); border-radius: 1rem; background-color: rgb(2 6 23 / 0.8); text-align: center; }
+.index-stat__value { margin: 0; font-size: 1.5rem; line-height: 2rem; font-weight: 800; }
+.index-stat__value--success { color: #34d399; }
+.index-stat__value--info { color: #60a5fa; }
+.index-stat__value--warning { color: #fbbf24; }
+.index-stat__label { margin: 0.25rem 0 0; color: #94a3b8; font-size: 11px; font-weight: 500; }
+
+/* ---------- Rekomendasi ---------- */
+.index-recommend {
+    margin-bottom: 2rem; padding: 1.25rem;
+    border: 1px solid rgb(99 102 241 / 0.3);
+    border-radius: 1rem;
+    background-image: linear-gradient(to right, rgb(30 27 75 / 0.5), #0f172a, #0f172a);
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+.index-recommend__header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.875rem; }
+.index-recommend__heading { display: flex; align-items: center; gap: 0.625rem; }
+.index-recommend__icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 2rem; height: 2rem;
+    border: 1px solid rgb(99 102 241 / 0.4); border-radius: 0.5rem;
+    background-color: rgb(99 102 241 / 0.2); color: #a5b4fc;
+    font-size: 0.75rem; line-height: 1rem;
+}
+.index-recommend__title { display: flex; align-items: center; gap: 0.5rem; margin: 0; color: #fff; font-size: 0.875rem; line-height: 1.25rem; font-weight: 800; }
+.index-recommend__role {
+    padding: 0.125rem 0.5rem;
+    border: 1px solid rgb(99 102 241 / 0.3); border-radius: 0.25rem;
+    background-color: rgb(99 102 241 / 0.2); color: #a5b4fc;
+    font-size: 10px; text-transform: uppercase;
+}
+.index-recommend__link { color: #818cf8; font-size: 0.75rem; line-height: 1rem; font-weight: 600; text-decoration: none; }
+.index-recommend__link:hover { color: #a5b4fc; }
+.index-recommend__link-icon { margin-left: 0.125rem; }
+.index-recommend__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.875rem; }
+
+.index-rec-card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 1rem;
+    border: 1px solid rgb(99 102 241 / 0.25); border-radius: 0.75rem;
+    background-color: rgb(2 6 23 / 0.85);
+    color: inherit; text-decoration: none;
+    transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.index-rec-card:hover { border-color: rgb(129 140 248 / 0.7); }
+.index-rec-card__meta { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; font-size: 11px; }
+.index-rec-card__category { color: #a5b4fc; font-weight: 600; }
+.index-rec-card__icon { margin-right: 0.25rem; }
+.index-rec-card__slot { color: #34d399; font-weight: 700; }
+.index-rec-card__title { margin: 0 0 0.5rem; color: #fff; font-size: 0.875rem; line-height: 1.375; font-weight: 700; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+.index-rec-card:hover .index-rec-card__title { color: #a5b4fc; }
+.index-rec-card__footer { display: flex; align-items: center; justify-content: space-between; padding-top: 0.5rem; border-top: 1px solid rgb(30 41 59 / 0.8); color: #94a3b8; font-size: 11px; }
+.index-rec-card__cta { color: #818cf8; font-weight: 700; }
+
+/* ---------- Filter ---------- */
+.index-filter { margin-bottom: 1.5rem; padding: 1rem; border: 1px solid #1e293b; border-radius: 1rem; background-color: rgb(15 23 42 / 0.9); }
+.index-filter__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+.index-filter__search { position: relative; }
+.index-filter__search-icon {
+    position: absolute; top: 0; bottom: 0; left: 0;
+    display: flex; align-items: center;
+    padding-left: 0.875rem; color: #64748b;
+    font-size: 0.75rem; line-height: 1rem;
+}
+.index-filter__actions { display: flex; gap: 0.5rem; }
+
+.index-filter__input,
+.index-filter__select {
+    width: 100%;
+    border: 1px solid #1e293b; border-radius: 0.75rem;
+    background-color: #020617; color: #fff;
+    font-size: 0.75rem; line-height: 1rem;
+}
+.index-filter__input { padding: 0.5rem 1rem 0.5rem 2.5rem; }
+.index-filter__select { padding: 0.5rem 0.875rem; }
+.index-filter__input::placeholder { color: #64748b; }
+.index-filter__input:focus,
+.index-filter__select:focus { outline: 2px solid transparent; outline-offset: 2px; border-color: #3b82f6; }
+
+.index-filter__submit {
+    flex: 1 1 0%;
+    padding: 0.5rem 1rem;
+    border: 0; border-radius: 0.75rem;
+    background-color: #2563eb; color: #fff; cursor: pointer;
+    font-size: 0.75rem; line-height: 1rem; font-weight: 600;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.index-filter__submit:hover { background-color: #3b82f6; }
+.index-filter__reset {
+    display: flex; align-items: center; justify-content: center;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem;
+    background-color: #1e293b; color: #cbd5e1;
+    font-size: 0.75rem; line-height: 1rem; text-decoration: none;
+}
+.index-filter__reset:hover { background-color: #334155; }
+
+/* ---------- Daftar arena ---------- */
+.index-arenas__header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.index-arenas__title { margin: 0; color: #fff; font-size: 1rem; line-height: 1.5rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+.index-arenas__count { margin-left: 0.5rem; padding: 0.125rem 0.5rem; border-radius: 0.375rem; background-color: #1e293b; color: #cbd5e1; font-size: 0.75rem; line-height: 1rem; }
+
+/* Kondisi kosong */
+.index-empty { padding: 2.5rem; border: 1px solid #1e293b; border-radius: 1rem; background-color: rgb(15 23 42 / 0.7); text-align: center; }
+.index-empty__icon { margin-bottom: 0.5rem; color: #475569; font-size: 1.5rem; line-height: 2rem; }
+.index-empty__title { margin: 0; color: #fff; font-size: 0.875rem; line-height: 1.25rem; font-weight: 700; }
+.index-empty__text { margin: 0.25rem 0 1rem; color: #94a3b8; font-size: 0.75rem; line-height: 1rem; }
+.index-empty__button {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.75rem;
+    background-color: #2563eb; color: #fff;
+    font-size: 0.75rem; line-height: 1rem; font-weight: 700; text-decoration: none;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.index-empty__button:hover { background-color: #3b82f6; }
+
+/* ---------- Kartu room ---------- */
+.index-room-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+
+.index-room-card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 1.25rem;
+    border: 1px solid rgb(30 41 59 / 0.9); border-radius: 1rem;
+    background-color: rgb(15 23 42 / 0.9);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.index-room-card:hover { border-color: #334155; }
+.index-room-card__top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
+.index-room-card__category {
+    display: inline-flex; align-items: center; gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid rgb(59 130 246 / 0.2); border-radius: 0.5rem;
+    background-color: rgb(59 130 246 / 0.1); color: #60a5fa;
+    font-size: 0.75rem; line-height: 1rem; font-weight: 600;
+}
+
+.index-room-card__status { padding: 0.125rem 0.625rem; border: 1px solid; border-radius: 0.375rem; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+.index-room-card__status--open { background-color: rgb(16 185 129 / 0.15); border-color: rgb(16 185 129 / 0.3); color: #6ee7b7; }
+.index-room-card__status--full { background-color: rgb(245 158 11 / 0.15); border-color: rgb(245 158 11 / 0.3); color: #fcd34d; }
+.index-room-card__status--finished { background-color: rgb(51 65 85 / 0.4); border-color: rgb(71 85 105 / 0.4); color: #cbd5e1; }
+.index-room-card__status--cancelled { background-color: rgb(244 63 94 / 0.15); border-color: rgb(244 63 94 / 0.3); color: #fda4af; }
+
+.index-room-card__title { margin: 0 0 0.75rem; color: #fff; font-size: 1rem; line-height: 1.375; font-weight: 800; }
+.index-room-card__title-link { color: inherit; text-decoration: none; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+.index-room-card__title-link:hover { color: #60a5fa; }
+
+.index-room-card__info { display: flex; flex-direction: column; gap: 0.375rem; margin-bottom: 1rem; color: #cbd5e1; font-size: 0.75rem; line-height: 1rem; }
+.index-room-card__info-row { display: flex; align-items: center; gap: 0.5rem; }
+.index-room-card__info-icon { width: 1rem; color: #60a5fa; text-align: center; }
+.index-room-card__countdown { margin-left: auto; color: #34d399; font-size: 11px; font-weight: 600; }
+.index-room-card__server { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Roster */
+.index-roster { margin-bottom: 1rem; padding: 0.75rem; border: 1px solid rgb(30 41 59 / 0.9); border-radius: 0.75rem; background-color: #020617; }
+.index-roster__header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.375rem; font-size: 0.75rem; line-height: 1rem; }
+.index-roster__label { color: #94a3b8; font-weight: 500; }
+.index-roster__count { color: #fff; font-weight: 700; }
+.index-roster__bar { width: 100%; height: 0.375rem; overflow: hidden; border-radius: 9999px; background-color: #1e293b; }
+.index-roster__fill { height: 100%; border-radius: 9999px; }
+.index-roster__fill--open { background-color: #3b82f6; }
+.index-roster__fill--closed { background-color: #10b981; }
+.index-roster__empty-slots { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.625rem; padding-top: 0.5rem; border-top: 1px solid rgb(30 41 59 / 0.8); }
+.index-roster__empty-label { color: #64748b; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.index-roster__empty-list { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem; }
+.index-roster__role-chip {
+    padding: 0.125rem 0.5rem;
+    border: 1px solid rgb(59 130 246 / 0.25); border-radius: 0.25rem;
+    background-color: rgb(59 130 246 / 0.1); color: #93c5fd;
+    font-size: 10px; font-weight: 600;
+}
+
+/* Footer kartu */
+.index-room-card__footer { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 0.75rem; border-top: 1px solid rgb(30 41 59 / 0.8); }
+.index-room-card__host { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; line-height: 1rem; }
+.index-room-card__host-name { color: #e2e8f0; font-weight: 600; }
+.index-room-card__host-mmr { margin-left: 0.25rem; font-size: 11px; }
+.index-room-card__copy-button {
+    flex-shrink: 0; margin-left: auto;
+    width: 2rem; height: 2rem;
+    border: 1px solid #334155; border-radius: 0.75rem;
+    background-color: #1e293b; color: #cbd5e1; cursor: pointer;
+    font-size: 0.75rem; line-height: 1rem;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.index-room-card__copy-button:hover { background-color: #334155; }
+.index-room-card__enter {
+    display: flex; flex-shrink: 0; align-items: center; gap: 0.375rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: 0.75rem;
+    background-color: #2563eb; color: #fff;
+    font-size: 0.75rem; line-height: 1rem; font-weight: 700; text-decoration: none;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.index-room-card__enter:hover { background-color: #3b82f6; }
+.index-room-card__enter-icon { font-size: 10px; }
+
+/* ---------- Responsif ---------- */
+@media (min-width: 640px) {
+    .index-hero { padding: 2.25rem; }
+    .index-hero__title { font-size: 2.25rem; line-height: 2.5rem; }
+    .index-hero__text { font-size: 0.875rem; line-height: 1.25rem; }
+    .index-button { font-size: 0.875rem; line-height: 1.25rem; }
+    .index-filter__form { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .index-filter__search { grid-column: span 5 / span 5; }
+    .index-filter__category { grid-column: span 3 / span 3; }
+    .index-filter__status,
+    .index-filter__actions { grid-column: span 2 / span 2; }
+    .index-filter__input,
+    .index-filter__select,
+    .index-filter__submit { font-size: 0.875rem; line-height: 1.25rem; }
+}
+
+@media (min-width: 768px) {
+    .index-recommend__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .index-room-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+    .index-hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .index-hero__content { grid-column: span 8 / span 8; }
+    .index-hero__stats { grid-column: span 4 / span 4; }
+    .index-room-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

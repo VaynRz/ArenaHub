@@ -1,0 +1,197 @@
+/* CSS halaman Masuk Akun ArenaHub */
+
+.login-page {
+    width: 100%;
+    max-width: 28rem;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.login-card {
+    padding: 1.5rem;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid #1e293b;
+    border-radius: 1rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.login-heading { margin-bottom: 1.5rem; text-align: center; }
+
+.login-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0 auto 0.75rem;
+    color: #60a5fa;
+    background: rgba(37, 99, 235, 0.2);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    border-radius: 1rem;
+}
+
+.login-icon-symbol { font-size: 1.125rem; }
+
+.login-title {
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 800;
+}
+
+.login-subtitle {
+    margin-top: 0.25rem;
+    color: #94a3b8;
+    font-size: 0.75rem;
+    line-height: 1rem;
+}
+
+.login-error {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 1.25rem;
+    padding: 0.875rem;
+    color: #fda4af;
+    background: rgba(244, 63, 94, 0.15);
+    border: 1px solid rgba(244, 63, 94, 0.4);
+    border-radius: 0.75rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+}
+
+.login-error-icon { color: #fb7185; font-size: 0.875rem; }
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.login-label {
+    display: block;
+    color: #cbd5e1;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.login-input-wrap { position: relative; }
+
+.login-input-icon {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    padding-left: 0.875rem;
+    color: #64748b;
+}
+
+.login-input-icon-symbol { font-size: 0.75rem; }
+
+.login-control {
+    display: block;
+    width: 100%;
+    padding: 0.625rem 1rem;
+    color: #fff;
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 0.75rem;
+    outline: none;
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    transition: border-color 0.2s ease;
+}
+
+.login-control-with-icon { padding-left: 2.5rem; padding-right: 1rem; }
+.login-control::placeholder { color: #64748b; opacity: 1; }
+.login-control:focus { border-color: #3b82f6; }
+
+.login-password-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.375rem;
+}
+
+.login-forgot-link {
+    color: #60a5fa;
+    font-size: 11px;
+    line-height: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+.login-forgot-link:hover { color: #93c5fd; }
+
+.login-submit {
+    width: 100%;
+    padding: 0.625rem 1rem;
+    color: #fff;
+    background: #2563eb;
+    border: 0;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.25),
+                0 4px 6px -4px rgba(37, 99, 235, 0.25);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.login-submit:hover { background: #3b82f6; }
+
+.login-quick-fill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(30, 41, 59, 0.8);
+    font-size: 0.75rem;
+    line-height: 1rem;
+}
+
+.login-quick-fill-label { color: #64748b; }
+.login-quick-fill-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+.login-quick-button {
+    padding: 0.25rem 0.625rem;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.login-quick-button:hover { background: #334155; }
+.login-quick-player { color: #cbd5e1; }
+.login-quick-admin { color: #fcd34d; }
+
+.login-footer {
+    margin-top: 1.25rem;
+    color: #94a3b8;
+    text-align: center;
+    font-size: 0.75rem;
+    line-height: 1rem;
+}
+
+.login-register-link {
+    margin-left: 0.25rem;
+    color: #60a5fa;
+    font-weight: 600;
+    text-decoration: none;
+}
+.login-register-link:hover { color: #93c5fd; }
+
+@media (min-width: 640px) {
+    .login-card { padding: 2rem; }
+}

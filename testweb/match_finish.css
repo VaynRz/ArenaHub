@@ -1,0 +1,116 @@
+/* ArenaHub — Halaman Input Skor Akhir (match_finish.php) */
+
+.match-finish-page { max-width: 42rem; margin-inline: auto; }
+
+/* ---------- Header ---------- */
+.match-finish-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.match-finish-header__title { margin: 0; color: #fff; font-size: 1.5rem; line-height: 2rem; font-weight: 800; }
+.match-finish-header__subtitle { margin: 0.25rem 0 0; color: #94a3b8; font-size: 0.75rem; line-height: 1rem; }
+.match-finish-header__back {
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.75rem;
+    background-color: #1e293b; color: #cbd5e1;
+    font-size: 0.75rem; line-height: 1rem; font-weight: 600; text-decoration: none;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.match-finish-header__back:hover { background-color: #334155; }
+.match-finish-header__back-icon { margin-right: 0.25rem; }
+
+/* ---------- Pesan error ---------- */
+.match-finish-error {
+    margin-bottom: 1.25rem; padding: 1rem;
+    border: 1px solid rgb(244 63 94 / 0.4); border-radius: 1rem;
+    background-color: rgb(244 63 94 / 0.15); color: #fda4af;
+    font-size: 0.75rem; line-height: 1rem; font-weight: 500;
+}
+
+/* ---------- Form ---------- */
+.match-finish-form {
+    padding: 1.5rem;
+    border: 1px solid #1e293b; border-radius: 1.5rem;
+    background-color: rgb(15 23 42 / 0.9);
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+.match-finish-form > * + * { margin-top: 1.5rem; }
+
+/* Info pertandingan */
+.match-finish-info { padding: 1rem; border: 1px solid #1e293b; border-radius: 1rem; background-color: #020617; }
+.match-finish-info__category { color: #60a5fa; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.match-finish-info__category-icon { margin-right: 0.25rem; }
+.match-finish-info__title { margin: 0.25rem 0 0; color: #fff; font-size: 1rem; line-height: 1.5rem; font-weight: 800; }
+.match-finish-info__meta { margin: 0.125rem 0 0; color: #94a3b8; font-size: 0.75rem; line-height: 1rem; }
+
+/* Skor tim */
+.match-finish-scores { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 1rem; }
+.match-finish-scores__vs { color: #64748b; font-size: 1.125rem; line-height: 1.75rem; font-weight: 800; text-align: center; }
+
+.match-finish-team { padding: 1.25rem; border: 1px solid; border-radius: 1rem; background-color: #020617; text-align: center; }
+.match-finish-team--a { border-color: rgb(59 130 246 / 0.4); }
+.match-finish-team--b { border-color: rgb(244 63 94 / 0.4); }
+
+.match-finish-team__label { display: block; margin-bottom: 0.5rem; font-size: 0.75rem; line-height: 1rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+.match-finish-team__label--a { color: #60a5fa; }
+.match-finish-team__label--b { color: #fb7185; }
+
+.match-finish-team__input {
+    width: 7rem; padding: 0.625rem 0;
+    border: 1px solid #334155; border-radius: 0.75rem;
+    background-color: #0f172a; color: #fff;
+    font-size: 1.875rem; line-height: 2.25rem; font-weight: 800; text-align: center;
+}
+.match-finish-team__input:focus { outline: 2px solid transparent; outline-offset: 2px; }
+.match-finish-team__input--a:focus { border-color: #3b82f6; }
+.match-finish-team__input--b:focus { border-color: #f43f5e; }
+
+.match-finish-team__players { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.75rem; color: #94a3b8; font-size: 11px; text-align: left; }
+.match-finish-team__player { display: flex; align-items: center; justify-content: space-between; }
+.match-finish-team__player-role { color: #cbd5e1; }
+.match-finish-team__player-name { color: #fff; font-weight: 600; }
+.match-finish-team__external { margin: 0; color: #64748b; font-style: italic; text-align: center; }
+
+/* Field form (MVP & catatan) */
+.match-finish-field__label { display: block; margin-bottom: 0.375rem; color: #cbd5e1; font-size: 0.75rem; line-height: 1rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.match-finish-field__optional { color: #64748b; font-weight: 500; text-transform: none; }
+.match-finish-field__control {
+    width: 100%; padding: 0.625rem 1rem;
+    border: 1px solid #1e293b; border-radius: 0.75rem;
+    background-color: #020617; color: #fff;
+    font-size: 0.875rem; line-height: 1.25rem;
+}
+.match-finish-field__control::placeholder { color: #64748b; }
+.match-finish-field__control:focus { outline: 2px solid transparent; outline-offset: 2px; border-color: #3b82f6; }
+.match-finish-field__hint { margin: 0.375rem 0 0; color: #64748b; font-size: 11px; }
+
+/* Kotak informasi */
+.match-finish-notice { display: flex; align-items: flex-start; gap: 0.75rem; padding: 1rem; border: 1px solid; border-radius: 0.75rem; font-size: 0.75rem; line-height: 1rem; }
+.match-finish-notice__icon { margin-top: 0.125rem; }
+.match-finish-notice__title { display: block; margin-bottom: 0.125rem; color: #fff; }
+.match-finish-notice--info { background-color: rgb(59 130 246 / 0.1); border-color: rgb(59 130 246 / 0.3); color: #bfdbfe; }
+.match-finish-notice--info .match-finish-notice__icon { color: #60a5fa; }
+.match-finish-notice--warning { background-color: rgb(245 158 11 / 0.1); border-color: rgb(245 158 11 / 0.3); color: #fde68a; }
+.match-finish-notice--warning .match-finish-notice__icon { color: #fbbf24; }
+
+/* Tombol aksi */
+.match-finish-actions { display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; padding-top: 0.5rem; }
+.match-finish-button {
+    border: 0; border-radius: 0.75rem; cursor: pointer;
+    font-size: 0.875rem; line-height: 1.25rem; text-decoration: none;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.match-finish-button--secondary { padding: 0.625rem 1rem; background-color: #1e293b; color: #cbd5e1; font-weight: 600; }
+.match-finish-button--secondary:hover { background-color: #334155; }
+.match-finish-button--primary {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.625rem 1.5rem;
+    background-color: #059669; color: #fff; font-weight: 700;
+    box-shadow: 0 10px 15px -3px rgb(5 150 105 / 0.25), 0 4px 6px -4px rgb(5 150 105 / 0.25);
+}
+.match-finish-button--primary:hover { background-color: #10b981; }
+
+/* ---------- Responsif ---------- */
+@media (min-width: 640px) {
+    .match-finish-form { padding: 2rem; }
+    .match-finish-scores { grid-template-columns: repeat(11, minmax(0, 1fr)); }
+    .match-finish-team { grid-column: span 5 / span 5; }
+    .match-finish-scores__vs { grid-column: span 1 / span 1; }
+}

@@ -1,0 +1,569 @@
+:root {
+    /* Warna dasar */
+    --header-color-page:        #0b0f19;
+    --header-color-white:       #ffffff;
+
+    /* Slate */
+    --header-slate-100:         #f1f5f9;
+    --header-slate-200:         #e2e8f0;
+    --header-slate-300:         #cbd5e1;
+    --header-slate-700-rgb:     51 65 85;
+    --header-slate-800:         #1e293b;
+    --header-slate-800-rgb:     30 41 59;
+    --header-slate-900-rgb:     15 23 42;
+
+    /* Blue / Indigo */
+    --header-blue-300:          #93c5fd;
+    --header-blue-400:          #60a5fa;
+    --header-blue-500-rgb:      59 130 246;
+    --header-blue-500:          #3b82f6;
+    --header-blue-600:          #2563eb;
+    --header-blue-600-rgb:      37 99 235;
+    --header-indigo-600:        #4f46e5;
+
+    /* Amber (admin) */
+    --header-amber-300:         #fcd34d;
+    --header-amber-400:         #fbbf24;
+    --header-amber-500-rgb:     245 158 11;
+
+    /* Rose (error / logout) */
+    --header-rose-300:          #fda4af;
+    --header-rose-400:          #fb7185;
+    --header-rose-500-rgb:      244 63 94;
+
+    /* Emerald (success) */
+    --header-emerald-300:       #6ee7b7;
+    --header-emerald-400:       #34d399;
+    --header-emerald-500-rgb:   16 185 129;
+
+    /* Radius */
+    --header-radius-sm:         0.25rem;
+    --header-radius-md:         0.5rem;
+    --header-radius-lg:         0.75rem;
+    --header-radius-xl:         1rem;
+
+    /* Layout */
+    --header-container-width:   80rem;
+    --header-height:     4rem;
+
+    /* Motion */
+    --header-transition:        150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Body & aksesibilitas
+   -------------------------------------------------------------------------- */
+.header-body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--header-color-page);
+    color: var(--header-slate-100);
+}
+
+.header-body::selection,
+.header-body *::selection {
+    background-color: var(--header-blue-600);
+    color: var(--header-color-white);
+}
+
+/* Link "Lewati ke konten utama": tersembunyi, muncul saat difokus */
+.header-skip-link {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.header-skip-link:focus {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 60;
+    width: auto;
+    height: auto;
+    padding: 0.5rem 1rem;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    border-radius: var(--header-radius-md);
+    background-color: var(--header-blue-600);
+    color: var(--header-color-white);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Header
+   -------------------------------------------------------------------------- */
+.header-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    background-color: rgb(var(--header-slate-900-rgb) / 0.85);
+    border-bottom: 1px solid var(--header-slate-800);
+}
+
+.header-container {
+    max-width: var(--header-container-width);
+    margin-inline: auto;
+    padding-inline: 1rem;
+}
+
+.header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height);
+}
+
+.header-start {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.header-end {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+    .header-container { padding-inline: 1.5rem; }
+}
+
+@media (min-width: 1024px) {
+    .header-container { padding-inline: 2rem; }
+}
+
+
+/* --------------------------------------------------------------------------
+   4. Brand (logo + nama)
+   -------------------------------------------------------------------------- */
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.header-logo-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--header-radius-lg);
+    background-image: linear-gradient(to bottom right, var(--header-blue-600), var(--header-indigo-600));
+    box-shadow:
+        0 10px 15px -3px rgb(var(--header-blue-600-rgb) / 0.3),
+        0 4px 6px -4px rgb(var(--header-blue-600-rgb) / 0.3);
+    transition: transform var(--header-transition);
+}
+
+.header-brand:hover .header-logo-mark {
+    transform: scale(1.05);
+}
+
+.header-logo-mark__icon {
+    color: var(--header-color-white);
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+}
+
+.header-brand__name {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--header-color-white);
+}
+
+.header-brand__name-accent {
+    color: var(--header-blue-400);
+}
+
+.header-brand__badge {
+    display: none;
+    margin-left: 0.375rem;
+    padding: 0.125rem 0.375rem;
+    border-radius: var(--header-radius-sm);
+    border: 1px solid rgb(var(--header-blue-500-rgb) / 0.2);
+    background-color: rgb(var(--header-blue-500-rgb) / 0.1);
+    color: var(--header-blue-400);
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+@media (min-width: 640px) {
+    .header-brand__badge { display: inline-block; }
+}
+
+
+/* --------------------------------------------------------------------------
+   5. Navigasi desktop
+   -------------------------------------------------------------------------- */
+.header-nav {
+    display: none;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+@media (min-width: 768px) {
+    .header-nav { display: flex; }
+}
+
+.header-nav-link {
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--header-radius-md);
+    color: var(--header-slate-300);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+        color var(--header-transition),
+        background-color var(--header-transition),
+        border-color var(--header-transition);
+}
+
+.header-nav-link:hover {
+    color: var(--header-color-white);
+    background-color: rgb(var(--header-slate-800-rgb) / 0.6);
+}
+
+.header-nav-link__icon {
+    margin-right: 0.375rem;
+}
+
+.header-nav-link--active,
+.header-nav-link--active:hover {
+    color: var(--header-blue-400);
+    background-color: rgb(var(--header-blue-600-rgb) / 0.15);
+    border: 1px solid rgb(var(--header-blue-500-rgb) / 0.3);
+}
+
+/* Varian Panel Admin */
+.header-nav-link--admin {
+    color: var(--header-amber-400);
+}
+
+.header-nav-link--admin:hover {
+    color: var(--header-amber-400);
+    background-color: rgb(var(--header-amber-500-rgb) / 0.1);
+}
+
+.header-nav-link--admin.header-nav-link--active,
+.header-nav-link--admin.header-nav-link--active:hover {
+    color: var(--header-amber-300);
+    background-color: rgb(var(--header-amber-500-rgb) / 0.15);
+    border: 1px solid rgb(var(--header-amber-500-rgb) / 0.3);
+}
+
+
+/* --------------------------------------------------------------------------
+   6. Chip MMR
+   -------------------------------------------------------------------------- */
+.header-mmr {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--header-radius-lg);
+    border: 1px solid rgb(var(--header-slate-700-rgb) / 0.8);
+    background-color: rgb(var(--header-slate-800-rgb) / 0.9);
+}
+
+@media (min-width: 640px) {
+    .header-mmr { display: flex; }
+}
+
+.header-mmr__icon {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+
+.header-mmr__info {
+    font-size: 0.75rem;
+    line-height: 1.25;
+}
+
+.header-mmr__value {
+    font-weight: 700;
+    color: var(--header-color-white);
+}
+
+.header-mmr__tier {
+    display: block;
+    font-size: 10px;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. Tautan profil
+   -------------------------------------------------------------------------- */
+.header-profile-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--header-radius-lg);
+    border: 1px solid rgb(var(--header-slate-700-rgb));
+    background-color: var(--header-slate-800);
+    color: inherit;
+    text-decoration: none;
+    transition:
+        background-color var(--header-transition),
+        border-color var(--header-transition);
+}
+
+.header-profile-link:hover {
+    background-color: rgb(var(--header-slate-700-rgb));
+}
+
+.header-profile-link__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--header-radius-md);
+    border: 1px solid rgb(var(--header-blue-500-rgb) / 0.4);
+    background-color: rgb(var(--header-blue-600-rgb) / 0.3);
+    color: var(--header-blue-300);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 700;
+}
+
+.header-profile-link__text {
+    display: none;
+    text-align: left;
+}
+
+@media (min-width: 1024px) {
+    .header-profile-link__text { display: block; }
+}
+
+.header-profile-link__name {
+    margin: 0;
+    color: var(--header-color-white);
+    font-size: 0.75rem;
+    line-height: 1;
+    font-weight: 600;
+}
+
+.header-profile-link__role {
+    margin: 0.125rem 0 0;
+    color: var(--header-blue-400);
+    font-size: 10px;
+}
+
+
+/* --------------------------------------------------------------------------
+   8. Tombol (logout, masuk, daftar)
+   -------------------------------------------------------------------------- */
+.header-logout-button {
+    padding: 0.5rem;
+    border-radius: var(--header-radius-lg);
+    border: 1px solid rgb(var(--header-rose-500-rgb) / 0.2);
+    background-color: rgb(var(--header-rose-500-rgb) / 0.1);
+    color: var(--header-rose-400);
+    transition:
+        background-color var(--header-transition),
+        border-color var(--header-transition);
+}
+
+.header-logout-button:hover {
+    background-color: rgb(var(--header-rose-500-rgb) / 0.2);
+}
+
+.header-button {
+    padding: 0.5rem 1rem;
+    border-radius: var(--header-radius-lg);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        color var(--header-transition),
+        background-color var(--header-transition),
+        box-shadow var(--header-transition);
+}
+
+.header-button--ghost {
+    color: var(--header-slate-200);
+}
+
+.header-button--ghost:hover {
+    color: var(--header-color-white);
+    background-color: var(--header-slate-800);
+}
+
+.header-button--primary {
+    background-color: var(--header-blue-600);
+    color: var(--header-color-white);
+    box-shadow:
+        0 10px 15px -3px rgb(var(--header-blue-600-rgb) / 0.25),
+        0 4px 6px -4px rgb(var(--header-blue-600-rgb) / 0.25);
+}
+
+.header-button--primary:hover {
+    background-color: var(--header-blue-500);
+}
+
+
+/* --------------------------------------------------------------------------
+   9. Navigasi mobile
+   -------------------------------------------------------------------------- */
+.header-mobile-nav {
+    border-top: 1px solid rgb(var(--header-slate-800-rgb) / 0.8);
+}
+
+@media (min-width: 768px) {
+    .header-mobile-nav { display: none; }
+}
+
+.header-mobile-nav__list {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 1rem;
+    overflow-x: auto;
+    white-space: nowrap;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+}
+
+.header-mobile-nav__link {
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--header-radius-md);
+    color: var(--header-slate-300);
+    text-decoration: none;
+    transition:
+        color var(--header-transition),
+        background-color var(--header-transition),
+        border-color var(--header-transition);
+}
+
+.header-mobile-nav__link:hover {
+    background-color: rgb(var(--header-slate-800-rgb) / 0.6);
+}
+
+.header-mobile-nav__icon {
+    margin-right: 0.25rem;
+}
+
+.header-mobile-nav__link--active,
+.header-mobile-nav__link--active:hover {
+    color: var(--header-blue-400);
+    background-color: rgb(var(--header-blue-600-rgb) / 0.15);
+    border: 1px solid rgb(var(--header-blue-500-rgb) / 0.3);
+}
+
+.header-mobile-nav__link--admin {
+    color: var(--header-amber-400);
+}
+
+.header-mobile-nav__link--admin:hover {
+    background-color: rgb(var(--header-amber-500-rgb) / 0.1);
+}
+
+.header-mobile-nav__link--admin.header-mobile-nav__link--active,
+.header-mobile-nav__link--admin.header-mobile-nav__link--active:hover {
+    color: var(--header-amber-300);
+    background-color: rgb(var(--header-amber-500-rgb) / 0.15);
+    border: 1px solid rgb(var(--header-amber-500-rgb) / 0.3);
+}
+
+
+/* --------------------------------------------------------------------------
+   10. Konten utama
+   -------------------------------------------------------------------------- */
+.header-main {
+    flex: 1 1 0%;
+    width: 100%;
+    max-width: var(--header-container-width);
+    margin-inline: auto;
+    padding: 2rem 1rem;
+}
+
+@media (min-width: 640px) {
+    .header-main { padding-inline: 1.5rem; }
+}
+
+@media (min-width: 1024px) {
+    .header-main { padding-inline: 2rem; }
+}
+
+
+/* --------------------------------------------------------------------------
+   11. Flash message
+   -------------------------------------------------------------------------- */
+.header-flash {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border-radius: var(--header-radius-xl);
+    border: 1px solid transparent;
+    box-shadow:
+        0 10px 15px -3px rgb(0 0 0 / 0.1),
+        0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.header-flash__content {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.header-flash__icon {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+}
+
+.header-flash__message {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+}
+
+/* Varian: success */
+.header-flash--success {
+    background-color: rgb(var(--header-emerald-500-rgb) / 0.15);
+    border-color: rgb(var(--header-emerald-500-rgb) / 0.4);
+    color: var(--header-emerald-300);
+}
+.header-flash--success .header-flash__icon { color: var(--header-emerald-400); }
+
+/* Varian: error */
+.header-flash--error {
+    background-color: rgb(var(--header-rose-500-rgb) / 0.15);
+    border-color: rgb(var(--header-rose-500-rgb) / 0.4);
+    color: var(--header-rose-300);
+}
+.header-flash--error .header-flash__icon { color: var(--header-rose-400); }
+
+/* Varian: info (default) */
+.header-flash--info {
+    background-color: rgb(var(--header-blue-500-rgb) / 0.15);
+    border-color: rgb(var(--header-blue-500-rgb) / 0.4);
+    color: var(--header-blue-300);
+}
+.header-flash--info .header-flash__icon { color: var(--header-blue-400); }

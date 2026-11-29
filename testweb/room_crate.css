@@ -1,0 +1,122 @@
+/* ArenaHub — Halaman Buat Room (room_create.php) */
+
+.room-create-page { max-width: 48rem; margin-inline: auto; }
+
+/* ---------- Header ---------- */
+.room-create-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.room-create-header__title { margin: 0; color: #fff; font-size: 1.5rem; line-height: 2rem; font-weight: 800; }
+.room-create-header__subtitle { margin: 0.125rem 0 0; color: #94a3b8; font-size: 0.75rem; line-height: 1rem; }
+.room-create-header__back {
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.75rem;
+    background-color: #1e293b; color: #cbd5e1;
+    font-size: 0.75rem; line-height: 1rem; font-weight: 600; text-decoration: none;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.room-create-header__back:hover { background-color: #334155; }
+.room-create-header__back-icon { margin-right: 0.25rem; }
+
+/* ---------- Error & kondisi kosong ---------- */
+.room-create-error {
+    display: flex; align-items: center; gap: 0.625rem;
+    margin-bottom: 1.5rem; padding: 1rem;
+    border: 1px solid rgb(244 63 94 / 0.4); border-radius: 1rem;
+    background-color: rgb(244 63 94 / 0.15); color: #fda4af;
+    font-size: 0.75rem; line-height: 1rem; font-weight: 500;
+}
+.room-create-error__icon { color: #fb7185; font-size: 1rem; line-height: 1.5rem; }
+
+.room-create-empty {
+    padding: 2rem;
+    border: 1px solid #1e293b; border-radius: 1rem;
+    background-color: rgb(15 23 42 / 0.9); color: #94a3b8;
+    font-size: 0.75rem; line-height: 1rem; text-align: center;
+}
+
+/* ---------- Form ---------- */
+.room-create-form {
+    padding: 1.5rem;
+    border: 1px solid #1e293b; border-radius: 1rem;
+    background-color: rgb(15 23 42 / 0.9);
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+.room-create-form > * + * { margin-top: 1.25rem; }
+
+.room-create-form__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.room-create-form__label { display: block; margin-bottom: 0.375rem; color: #cbd5e1; font-size: 0.75rem; line-height: 1rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.room-create-form__control {
+    width: 100%; padding: 0.625rem 1rem;
+    border: 1px solid #1e293b; border-radius: 0.75rem;
+    background-color: #020617; color: #fff;
+    font-size: 0.875rem; line-height: 1.25rem;
+}
+.room-create-form__control::placeholder { color: #64748b; }
+.room-create-form__control:focus { outline: 2px solid transparent; outline-offset: 2px; border-color: #3b82f6; }
+
+/* ---------- Susunan slot ---------- */
+.room-create-slots { padding-top: 1rem; border-top: 1px solid #1e293b; }
+.room-create-slots__header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
+.room-create-slots__title { margin: 0; color: #fff; font-size: 0.875rem; line-height: 1.25rem; font-weight: 700; }
+.room-create-slots__hint { margin: 0; color: #94a3b8; font-size: 0.75rem; line-height: 1rem; }
+.room-create-slots__add-button {
+    padding: 0.375rem 0.75rem;
+    border: 1px solid rgb(59 130 246 / 0.4); border-radius: 0.75rem;
+    background-color: rgb(37 99 235 / 0.2); color: #93c5fd; cursor: pointer;
+    font-size: 0.75rem; line-height: 1rem; font-weight: 700;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.room-create-slots__add-button:hover { background-color: rgb(37 99 235 / 0.3); }
+.room-create-slots__add-icon { margin-right: 0.25rem; }
+.room-create-slots__list { display: flex; flex-direction: column; gap: 0.625rem; }
+
+/* Baris slot (dibuat oleh JavaScript di addSlotRow) */
+.room-create-slot {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; gap: 0.625rem;
+    padding: 0.75rem;
+    border: 1px solid #1e293b; border-radius: 0.75rem;
+    background-color: #020617;
+}
+.room-create-slot__role-cell { grid-column: span 5 / span 5; }
+.room-create-slot__team-cell { grid-column: span 3 / span 3; }
+.room-create-slot__host-cell { display: flex; align-items: center; gap: 0.375rem; grid-column: span 3 / span 3; }
+.room-create-slot__delete-cell { grid-column: span 1 / span 1; text-align: right; }
+
+.room-create-slot__input,
+.room-create-slot__select {
+    width: 100%;
+    border: 1px solid #334155; border-radius: 0.5rem;
+    background-color: #0f172a; color: #fff;
+    font-size: 0.75rem; line-height: 1rem;
+}
+.room-create-slot__input { padding: 0.5rem 0.75rem; }
+.room-create-slot__select { padding: 0.5rem 0.625rem; }
+.room-create-slot__input::placeholder { color: #64748b; }
+.room-create-slot__input:focus,
+.room-create-slot__select:focus { outline: 2px solid transparent; outline-offset: 2px; border-color: #3b82f6; }
+.room-create-slot__radio { accent-color: #3b82f6; }
+.room-create-slot__host-label { color: #cbd5e1; font-size: 11px; cursor: pointer; }
+.room-create-slot__delete-button { padding: 0.25rem; border: 0; background: transparent; color: #fb7185; cursor: pointer; font-size: 0.75rem; line-height: 1rem; }
+.room-create-slot__delete-button:hover { color: #fda4af; }
+
+/* ---------- Tombol aksi ---------- */
+.room-create-actions { display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid #1e293b; }
+.room-create-button { border: 0; border-radius: 0.75rem; cursor: pointer; font-size: 0.875rem; line-height: 1.25rem; text-decoration: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+.room-create-button--secondary { padding: 0.625rem 1rem; background-color: #1e293b; color: #cbd5e1; font-weight: 600; }
+.room-create-button--secondary:hover { background-color: #334155; }
+.room-create-button--primary {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.625rem 1.5rem;
+    background-color: #2563eb; color: #fff; font-weight: 700;
+    box-shadow: 0 10px 15px -3px rgb(37 99 235 / 0.25), 0 4px 6px -4px rgb(37 99 235 / 0.25);
+}
+.room-create-button--primary:hover { background-color: #3b82f6; }
+
+/* ---------- Responsif ---------- */
+@media (min-width: 640px) {
+    .room-create-form { padding: 2rem; }
+    .room-create-form__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .room-create-form__field--datetime { grid-column: span 2 / span 2; order: 3; }
+    .room-create-form__field--location { order: 2; }
+    .room-create-slot__role-cell { grid-column: span 6 / span 6; }
+    .room-create-slot__host-cell { grid-column: span 2 / span 2; }
+}
