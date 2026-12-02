@@ -80,13 +80,13 @@ $metaDescription = isset($pageDescription) ? (string)$pageDescription : 'Temukan
 
                 <div class="header-end">
                     <?php if ($currentUser): 
-                        $badge = getTierBadge((int)$currentUser['mmr_points']);
+                        $headerbadge = getTierBadge((int)$currentUser['mmr_points']);
                     ?>
                         <div class="header-mmr">
-                            <i class="header-mmr__icon <?= e($badge['icon']) ?>"></i>
+                            <i class="header-mmr__icon <?= e($headerbadge['icon']) ?>"></i>
                             <div class="header-mmr__info">
                                 <span class="header-mmr__value font-mono-num"><?= (int)$currentUser['mmr_points'] ?> MMR</span>
-                                <span class="header-mmr__tier <?= e($badge['text']) ?>"><?= e($badge['tier']) ?></span>
+                                <span class="header-mmr__tier <?= e($headerbadge['text']) ?>"><?= e($headerbadge['tier']) ?></span>
                             </div>
                         </div>
 
