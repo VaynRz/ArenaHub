@@ -1,0 +1,8 @@
+<IfModule mime_module>
+    AddType application/manifest+json .webmanifest
+</IfModule>
+<IfModule headers_module>
+    <FilesMatch "^(sw\.js|manifest\.webmanifest)$">
+        Header set Cache-Control "no-cache, max-age=0"
+    </FilesMatch>
+</IfModule>

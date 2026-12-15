@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "ArenaHub - Platform Scrim, Mabar & Matchmaking Esports",
+  "short_name": "ArenaHub",
+  "description": "Temukan skuad scrim dan mabar esports sesuai role, bangun tim, dan naikkan peringkat MMR.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "index.php?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0b0f19",
+  "theme_color": "#0b0f19",
+  "categories": ["games", "sports", "social"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Explore Arena", "short_name": "Explore", "url": "index.php?source=shortcut", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Leaderboard", "short_name": "Leaderboard", "url": "leaderboard.php?source=shortcut", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Riwayat Skor", "short_name": "Riwayat", "url": "history.php?source=shortcut", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

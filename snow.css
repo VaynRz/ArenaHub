@@ -1,0 +1,87 @@
+:root {
+    --ah-xmas-red: #dc2626;
+    --ah-xmas-green: #16a34a;
+    --ah-xmas-gold: #fbbf24;
+}
+
+.ah-snow-layer,
+.ah-christmas-lights {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.ah-snow-layer {
+    z-index: 9997;
+}
+
+.ah-snowflake {
+    position: absolute;
+    top: -12vh;
+    left: var(--snow-left);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: var(--snow-size);
+    line-height: 1;
+    opacity: var(--snow-opacity);
+    text-shadow: 0 0 7px rgba(255, 255, 255, 0.55);
+    will-change: transform;
+    animation: ahSnowFall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+
+@keyframes ahSnowFall {
+    0% {
+        transform: translate3d(0, -5vh, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(var(--snow-drift), 52vh, 0) rotate(180deg);
+    }
+    100% {
+        transform: translate3d(calc(var(--snow-drift) * -0.35), 112vh, 0) rotate(360deg);
+    }
+}
+
+.ah-christmas-lights {
+    inset: 0 0 auto;
+    z-index: 9998;
+    height: 25px;
+}
+
+.ah-christmas-lights::before {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: -2%;
+    width: 104%;
+    height: 31px;
+    border-bottom: 2px solid rgba(226, 232, 240, 0.42);
+    border-radius: 0 0 50% 50%;
+}
+
+.ah-christmas-bulb {
+    position: absolute;
+    top: 7px;
+    left: var(--bulb-left);
+    width: 7px;
+    height: 10px;
+    border-radius: 50% 50% 45% 45%;
+    background: var(--bulb-color);
+    box-shadow: 0 0 7px var(--bulb-color), 0 0 14px color-mix(in srgb, var(--bulb-color), transparent 35%);
+    animation: ahBulbGlow 1.8s ease-in-out var(--bulb-delay) infinite alternate;
+}
+
+@keyframes ahBulbGlow {
+    from { opacity: 0.48; filter: brightness(0.8); }
+    to { opacity: 1; filter: brightness(1.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ah-snowflake,
+    .ah-christmas-bulb {
+        animation: none !important;
+    }
+    .ah-snowflake {
+        display: none;
+    }
+}
